@@ -177,7 +177,10 @@ def _summarize(paths: list[ExecutionPath], graph: WorkflowGraph) -> PathSummary:
 
     step_counts = [float(p.length) for p in paths]
     llm_counts = [float(p.llm_call_count) for p in paths]
-    tool_counts = [float(p.tool_call_count) for p in paths]
+    # Tool calls: sum the tool lists of each LLM node traversed in the path.
+    # Tool nodes themselves are excluded from paths (they're leaf utilities),
+    # but the LLM nodes that invoke them carry the tool list in their metadata.
+    tool_counts = [float(_path_tool_call_count(p, graph)) for p in paths]
 
     has_unbounded = any(p.is_cycle and not _has_terminal(p, graph) for p in paths)
 
@@ -188,12 +191,23 @@ def _summarize(paths: list[ExecutionPath], graph: WorkflowGraph) -> PathSummary:
         min_llm_calls=int(min(p.llm_call_count for p in paths)),
         max_llm_calls=int(max(p.llm_call_count for p in paths)),
         likely_llm_calls=round(weighted_avg(llm_counts), 1),
-        min_tool_calls=int(min(p.tool_call_count for p in paths)),
-        max_tool_calls=int(max(p.tool_call_count for p in paths)),
+        min_tool_calls=int(min(tool_counts)),
+        max_tool_calls=int(max(tool_counts)),
         likely_tool_calls=round(weighted_avg(tool_counts), 1),
         path_count=len(paths),
         has_unbounded_paths=has_unbounded,
     )
+
+
+def _path_tool_call_count(path: ExecutionPath, graph: WorkflowGraph) -> int:
+    """Count tool invocations for a path via LLM nodes' tool lists."""
+    count = 0
+    for step in path.steps:
+        if step.node_type == "llm":
+            node = graph.get_node(step.node_id)
+            if node:
+                count += len(node.tools)
+    return count
 
 
 def _has_terminal(path: ExecutionPath, graph: WorkflowGraph) -> bool:
