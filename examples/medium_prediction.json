@@ -1,0 +1,197 @@
+{
+  "code_hash": "9f1ffcec3440351f",
+  "framework_detected": "custom",
+  "nodes": [
+    {
+      "id": "web_search",
+      "name": "web_search",
+      "type": "tool",
+      "model": null,
+      "tools": [],
+      "line_number": 16,
+      "confidence": 0.95
+    },
+    {
+      "id": "read_document",
+      "name": "read_document",
+      "type": "tool",
+      "model": null,
+      "tools": [],
+      "line_number": 22,
+      "confidence": 0.95
+    },
+    {
+      "id": "save_report",
+      "name": "save_report",
+      "type": "tool",
+      "model": null,
+      "tools": [],
+      "line_number": 29,
+      "confidence": 0.95
+    },
+    {
+      "id": "route_task",
+      "name": "route_task",
+      "type": "router",
+      "model": null,
+      "tools": [],
+      "line_number": 36,
+      "confidence": 0.85
+    },
+    {
+      "id": "researcher_agent",
+      "name": "researcher_agent",
+      "type": "llm",
+      "model": "claude-sonnet-4-5",
+      "tools": [
+        "web_search",
+        "read_document"
+      ],
+      "line_number": 54,
+      "confidence": 0.95
+    },
+    {
+      "id": "writer_agent",
+      "name": "writer_agent",
+      "type": "llm",
+      "model": "gpt-4o",
+      "tools": [
+        "save_report"
+      ],
+      "line_number": 81,
+      "confidence": 0.95
+    }
+  ],
+  "edges": [
+    {
+      "from_node": "researcher_agent",
+      "to_node": "writer_agent",
+      "condition": null,
+      "probability": 0.9
+    },
+    {
+      "from_node": "route_task",
+      "to_node": "researcher_agent",
+      "condition": "route == 'researcher_agent'",
+      "probability": 0.667
+    },
+    {
+      "from_node": "route_task",
+      "to_node": "writer_agent",
+      "condition": "route == 'writer_agent'",
+      "probability": 0.333
+    }
+  ],
+  "step_range": {
+    "min": 2,
+    "max": 3,
+    "likely": 2.6
+  },
+  "llm_call_range": {
+    "min": 1,
+    "max": 2,
+    "likely": 1.6
+  },
+  "tool_call_range": {
+    "min": 0,
+    "max": 0,
+    "likely": 0.0
+  },
+  "network_calls": [
+    {
+      "node_id": "web_search",
+      "node_name": "web_search",
+      "call_type": "tool_decorator",
+      "target": "web_search",
+      "estimated_latency_ms": 300.0
+    },
+    {
+      "node_id": "read_document",
+      "node_name": "read_document",
+      "call_type": "tool_decorator",
+      "target": "read_document",
+      "estimated_latency_ms": 300.0
+    },
+    {
+      "node_id": "save_report",
+      "node_name": "save_report",
+      "call_type": "tool_decorator",
+      "target": "save_report",
+      "estimated_latency_ms": 300.0
+    },
+    {
+      "node_id": "researcher_agent",
+      "node_name": "researcher_agent",
+      "call_type": "llm_api",
+      "target": "claude-sonnet-4-5",
+      "estimated_latency_ms": 3000.0
+    },
+    {
+      "node_id": "researcher_agent",
+      "node_name": "researcher_agent \u2192 web_search",
+      "call_type": "tool_decorator",
+      "target": "web_search",
+      "estimated_latency_ms": 300.0
+    },
+    {
+      "node_id": "researcher_agent",
+      "node_name": "researcher_agent \u2192 read_document",
+      "call_type": "tool_decorator",
+      "target": "read_document",
+      "estimated_latency_ms": 300.0
+    },
+    {
+      "node_id": "writer_agent",
+      "node_name": "writer_agent",
+      "call_type": "llm_api",
+      "target": "gpt-4o",
+      "estimated_latency_ms": 3000.0
+    },
+    {
+      "node_id": "writer_agent",
+      "node_name": "writer_agent \u2192 save_report",
+      "call_type": "tool_decorator",
+      "target": "save_report",
+      "estimated_latency_ms": 300.0
+    }
+  ],
+  "risks": [
+    {
+      "category": "cost",
+      "severity": "medium",
+      "code": "high_cost_path",
+      "title": "High-cost execution path",
+      "description": "Node 'writer_agent' uses 'gpt-4o', an expensive model. On long or looping workflows this could lead to significant cost.",
+      "node_id": "writer_agent",
+      "line_number": 81,
+      "suggestion": "Consider using cheaper models for intermediate reasoning steps."
+    },
+    {
+      "category": "reliability",
+      "severity": "medium",
+      "code": "no_error_handling",
+      "title": "No error handling on LLM calls",
+      "description": "LLM calls were detected without surrounding try/except blocks. API errors, rate limits, or timeouts may cause unhandled exceptions.",
+      "node_id": null,
+      "line_number": null,
+      "suggestion": "Wrap LLM calls in try/except and implement fallback behavior."
+    }
+  ],
+  "cost_estimate": {
+    "min_tokens": 1050,
+    "max_tokens": 12600,
+    "likely_tokens": 3450.7,
+    "min_cost_usd": 0.004875,
+    "max_cost_usd": 0.06975,
+    "likely_cost_usd": 0.018433,
+    "currency": "USD",
+    "assumptions": [
+      "Token counts use typical input/output sizes per model. Actual counts depend on prompt content and conversation history.",
+      "Min cost assumes 0.5x typical tokens (short prompts, no history). Max cost assumes 3.0x typical tokens (long context, accumulated history)."
+    ]
+  },
+  "confidence_score": 0.933,
+  "has_dynamic_routing": false,
+  "has_cycles": false,
+  "warnings": []
+}

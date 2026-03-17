@@ -1,0 +1,42 @@
+{
+  "_comment": "Known framework patterns to help the parser and graph_builder make better inferences.",
+  "frameworks": {
+    "langgraph": {
+      "entry_point_patterns": ["StateGraph", "MessageGraph"],
+      "node_registration": ["add_node"],
+      "edge_registration": ["add_edge", "add_conditional_edges"],
+      "compile_call": "compile",
+      "invoke_call": "invoke",
+      "terminal_node": "__end__",
+      "state_class_hints": ["TypedDict", "BaseModel", "dataclass"]
+    },
+    "crewai": {
+      "entry_point_patterns": ["Crew"],
+      "agent_class": "Agent",
+      "task_class": "Task",
+      "invoke_call": "kickoff",
+      "tool_base_class": "BaseTool"
+    },
+    "autogen": {
+      "agent_classes": ["AssistantAgent", "UserProxyAgent", "ConversableAgent"],
+      "group_chat": "GroupChat",
+      "manager": "GroupChatManager",
+      "invoke_call": "initiate_chat"
+    },
+    "haystack": {
+      "pipeline_class": "Pipeline",
+      "component_decorator": "component",
+      "invoke_call": "run"
+    },
+    "dspy": {
+      "module_base": "Module",
+      "predictor_classes": ["Predict", "ChainOfThought", "ReAct"],
+      "invoke_call": "forward"
+    },
+    "llamaindex": {
+      "agent_classes": ["ReActAgent", "OpenAIAgent", "FunctionCallingAgent"],
+      "query_engine": "QueryEngine",
+      "invoke_call": "query"
+    }
+  }
+}

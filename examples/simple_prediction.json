@@ -1,0 +1,85 @@
+{
+  "code_hash": "e880a9ce97be427d",
+  "framework_detected": "custom",
+  "nodes": [
+    {
+      "id": "web_search",
+      "name": "web_search",
+      "type": "tool",
+      "model": null,
+      "tools": [],
+      "line_number": 13,
+      "confidence": 0.95
+    },
+    {
+      "id": "run_agent",
+      "name": "run_agent",
+      "type": "llm",
+      "model": "claude-sonnet-4-5",
+      "tools": [],
+      "line_number": 35,
+      "confidence": 0.95
+    }
+  ],
+  "edges": [],
+  "step_range": {
+    "min": 1,
+    "max": 1,
+    "likely": 1.0
+  },
+  "llm_call_range": {
+    "min": 1,
+    "max": 1,
+    "likely": 1.0
+  },
+  "tool_call_range": {
+    "min": 0,
+    "max": 0,
+    "likely": 0.0
+  },
+  "network_calls": [
+    {
+      "node_id": "web_search",
+      "node_name": "web_search",
+      "call_type": "tool_decorator",
+      "target": "web_search",
+      "estimated_latency_ms": 300.0
+    },
+    {
+      "node_id": "run_agent",
+      "node_name": "run_agent",
+      "call_type": "llm_api",
+      "target": "claude-sonnet-4-5",
+      "estimated_latency_ms": 3000.0
+    }
+  ],
+  "risks": [
+    {
+      "category": "reliability",
+      "severity": "medium",
+      "code": "no_error_handling",
+      "title": "No error handling on LLM calls",
+      "description": "LLM calls were detected without surrounding try/except blocks. API errors, rate limits, or timeouts may cause unhandled exceptions.",
+      "node_id": null,
+      "line_number": null,
+      "suggestion": "Wrap LLM calls in try/except and implement fallback behavior."
+    }
+  ],
+  "cost_estimate": {
+    "min_tokens": 1050,
+    "max_tokens": 6300,
+    "likely_tokens": 2100.0,
+    "min_cost_usd": 0.00675,
+    "max_cost_usd": 0.0405,
+    "likely_cost_usd": 0.0135,
+    "currency": "USD",
+    "assumptions": [
+      "Token counts use typical input/output sizes per model. Actual counts depend on prompt content and conversation history.",
+      "Min cost assumes 0.5x typical tokens (short prompts, no history). Max cost assumes 3.0x typical tokens (long context, accumulated history)."
+    ]
+  },
+  "confidence_score": 0.95,
+  "has_dynamic_routing": false,
+  "has_cycles": false,
+  "warnings": []
+}

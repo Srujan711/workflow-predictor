@@ -1,0 +1,47 @@
+{
+  "_comment": "Estimated latency ranges in milliseconds for common tool types.",
+  "tool_types": {
+    "tool_http": {
+      "min_ms": 100,
+      "typical_ms": 500,
+      "max_ms": 5000,
+      "description": "HTTP/REST API call"
+    },
+    "tool_db": {
+      "min_ms": 5,
+      "typical_ms": 50,
+      "max_ms": 500,
+      "description": "Database query (Postgres, SQLite, etc.)"
+    },
+    "tool_file": {
+      "min_ms": 1,
+      "typical_ms": 10,
+      "max_ms": 200,
+      "description": "Local file read/write"
+    },
+    "tool_subprocess": {
+      "min_ms": 50,
+      "typical_ms": 500,
+      "max_ms": 10000,
+      "description": "Shell command / subprocess execution"
+    },
+    "tool_retrieval": {
+      "min_ms": 20,
+      "typical_ms": 100,
+      "max_ms": 1000,
+      "description": "Vector DB similarity search"
+    },
+    "tool_decorator": {
+      "min_ms": 50,
+      "typical_ms": 300,
+      "max_ms": 3000,
+      "description": "Generic @tool function (type unresolved)"
+    },
+    "llm_api": {
+      "min_ms": 500,
+      "typical_ms": 3000,
+      "max_ms": 30000,
+      "description": "LLM API call (first token latency + generation)"
+    }
+  }
+}

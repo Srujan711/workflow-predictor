@@ -1,0 +1,145 @@
+{
+  "_comment": "Token costs in USD per 1M tokens. Updated 2026-03. Source: official pricing pages.",
+  "models": {
+    "claude-opus-4-6": {
+      "input_per_1m": 15.00,
+      "output_per_1m": 75.00,
+      "context_window": 200000,
+      "typical_input_tokens": 2000,
+      "typical_output_tokens": 800
+    },
+    "claude-sonnet-4-6": {
+      "input_per_1m": 3.00,
+      "output_per_1m": 15.00,
+      "context_window": 200000,
+      "typical_input_tokens": 1500,
+      "typical_output_tokens": 600
+    },
+    "claude-sonnet-4-5": {
+      "input_per_1m": 3.00,
+      "output_per_1m": 15.00,
+      "context_window": 200000,
+      "typical_input_tokens": 1500,
+      "typical_output_tokens": 600
+    },
+    "claude-haiku-4-5": {
+      "input_per_1m": 0.80,
+      "output_per_1m": 4.00,
+      "context_window": 200000,
+      "typical_input_tokens": 1000,
+      "typical_output_tokens": 400
+    },
+    "claude-3-opus-20240229": {
+      "input_per_1m": 15.00,
+      "output_per_1m": 75.00,
+      "context_window": 200000,
+      "typical_input_tokens": 2000,
+      "typical_output_tokens": 800
+    },
+    "claude-3-5-sonnet-20241022": {
+      "input_per_1m": 3.00,
+      "output_per_1m": 15.00,
+      "context_window": 200000,
+      "typical_input_tokens": 1500,
+      "typical_output_tokens": 600
+    },
+    "claude-3-haiku-20240307": {
+      "input_per_1m": 0.25,
+      "output_per_1m": 1.25,
+      "context_window": 200000,
+      "typical_input_tokens": 1000,
+      "typical_output_tokens": 400
+    },
+    "gpt-4o": {
+      "input_per_1m": 2.50,
+      "output_per_1m": 10.00,
+      "context_window": 128000,
+      "typical_input_tokens": 1500,
+      "typical_output_tokens": 600
+    },
+    "gpt-4o-mini": {
+      "input_per_1m": 0.15,
+      "output_per_1m": 0.60,
+      "context_window": 128000,
+      "typical_input_tokens": 1000,
+      "typical_output_tokens": 400
+    },
+    "gpt-4-turbo": {
+      "input_per_1m": 10.00,
+      "output_per_1m": 30.00,
+      "context_window": 128000,
+      "typical_input_tokens": 2000,
+      "typical_output_tokens": 800
+    },
+    "gpt-4": {
+      "input_per_1m": 30.00,
+      "output_per_1m": 60.00,
+      "context_window": 8192,
+      "typical_input_tokens": 1500,
+      "typical_output_tokens": 600
+    },
+    "gpt-3.5-turbo": {
+      "input_per_1m": 0.50,
+      "output_per_1m": 1.50,
+      "context_window": 16385,
+      "typical_input_tokens": 800,
+      "typical_output_tokens": 300
+    },
+    "o1": {
+      "input_per_1m": 15.00,
+      "output_per_1m": 60.00,
+      "context_window": 200000,
+      "typical_input_tokens": 3000,
+      "typical_output_tokens": 1200
+    },
+    "o1-mini": {
+      "input_per_1m": 3.00,
+      "output_per_1m": 12.00,
+      "context_window": 128000,
+      "typical_input_tokens": 2000,
+      "typical_output_tokens": 800
+    },
+    "o3-mini": {
+      "input_per_1m": 1.10,
+      "output_per_1m": 4.40,
+      "context_window": 200000,
+      "typical_input_tokens": 2000,
+      "typical_output_tokens": 800
+    },
+    "gemini-1.5-pro": {
+      "input_per_1m": 1.25,
+      "output_per_1m": 5.00,
+      "context_window": 2000000,
+      "typical_input_tokens": 1500,
+      "typical_output_tokens": 600
+    },
+    "gemini-1.5-flash": {
+      "input_per_1m": 0.075,
+      "output_per_1m": 0.30,
+      "context_window": 1000000,
+      "typical_input_tokens": 1000,
+      "typical_output_tokens": 400
+    },
+    "mistral-large": {
+      "input_per_1m": 2.00,
+      "output_per_1m": 6.00,
+      "context_window": 128000,
+      "typical_input_tokens": 1200,
+      "typical_output_tokens": 500
+    },
+    "mistral-small": {
+      "input_per_1m": 0.20,
+      "output_per_1m": 0.60,
+      "context_window": 32000,
+      "typical_input_tokens": 800,
+      "typical_output_tokens": 300
+    },
+    "_default": {
+      "input_per_1m": 3.00,
+      "output_per_1m": 15.00,
+      "context_window": 128000,
+      "typical_input_tokens": 1500,
+      "typical_output_tokens": 600
+    }
+  }
+}
