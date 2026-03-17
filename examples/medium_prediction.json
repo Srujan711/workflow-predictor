@@ -71,15 +71,15 @@
     },
     {
       "from_node": "route_task",
-      "to_node": "researcher_agent",
-      "condition": "route == 'researcher_agent'",
-      "probability": 0.667
-    },
-    {
-      "from_node": "route_task",
       "to_node": "writer_agent",
       "condition": "route == 'writer_agent'",
       "probability": 0.333
+    },
+    {
+      "from_node": "route_task",
+      "to_node": "researcher_agent",
+      "condition": "route == 'researcher_agent'",
+      "probability": 0.667
     }
   ],
   "step_range": {
@@ -93,9 +93,9 @@
     "likely": 1.6
   },
   "tool_call_range": {
-    "min": 0,
-    "max": 0,
-    "likely": 0.0
+    "min": 1,
+    "max": 3,
+    "likely": 2.3
   },
   "network_calls": [
     {
